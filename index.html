@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استمارة التقديم - مدرسة صن رايز ستار (SRS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navy Header -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="شعار مدرسة صن رايز ستار SRS" class="brand-logo" />
+        <div class="brand-text">
+          <span class="directorate">إدارة الشروق التعليمية</span>
+          <h1 class="school-name">مدرسة صن رايز ستار</h1>
+          <span class="academic-year">تقديمات العام الدراسي ٢٠٢٧ / ٢٠٢٨ (لغات - عربي)</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btnPrint" class="btn btn-outline-light" title="طباعة الاستمارة أو حفظها كملف PDF">
+          🖨️ طباعة / PDF
+        </button>
+        <button type="button" id="btnReset" class="btn btn-danger-soft" title="مسح كافة البيانات والبدء من جديد">
+          🔄 مسح البيانات
+        </button>
+        <button type="button" id="btnAdminLogin" class="btn btn-gold" title="دخول لوحة تحكم الإدارة">
+          🔐 دخول الإدارة
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stepper Navigation -->
+  <nav id="stepperBar" class="stepper-bar no-print" aria-label="خطوات استمارة التقديم">
+    <div class="container">
+      <ol class="stepper" id="stepper">
+        <li class="step-item active" data-step="0">
+          <button type="button" class="step-btn" data-target="0">
+            <span class="step-num">١</span>
+            <span class="step-label">استمارة التقديم</span>
+          </button>
+        </li>
+        <li class="step-item" data-step="1">
+          <button type="button" class="step-btn" data-target="1">
+            <span class="step-num">٢</span>
+            <span class="step-label">تعليمات هامة</span>
+          </button>
+        </li>
+        <li class="step-item" data-step="2">
+          <button type="button" class="step-btn" data-target="2">
+            <span class="step-num">٣</span>
+            <span class="step-label">إقرار ولي الأمر</span>
+          </button>
+        </li>
+        <li class="step-item" data-step="3">
+          <button type="button" class="step-btn" data-target="3">
+            <span class="step-num">٤</span>
+            <span class="step-label">قرار الإدارة</span>
+          </button>
+        </li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="mainContent" class="container main-content no-print">
+    <div id="editModeBanner" class="edit-mode-banner hidden">
+      <span>✏️ وضع تعديل الإدارة — رقم الطلب: <strong id="editModeRef"></strong></span>
+      <button type="button" id="btnCancelEdit" class="btn btn-sm btn-outline-light">إلغاء التعديل والعودة للإدارة</button>
+    </div>
+    <form id="admissionForm" novalidate>
+
+      <!-- ================= PAGE 1: APPLICATION FORM ================= -->
+      <section class="form-page active" data-page="0" aria-labelledby="page1-title">
+        <!-- Print-only Official Header -->
+        <div class="print-header">
+          <img src="assets/logo.png" alt="SRS Logo" class="print-logo" />
+          <div class="print-title-block">
+            <p class="print-dir">إدارة الشروق التعليمية — مدرسة صن رايز ستار (لغات - عربي)</p>
+            <h2>تقديمات العام الدراسي ٢٠٢٧ / ٢٠٢٨</h2>
+          </div>
+        </div>
+
+        <div class="page-banner">
+          <div>
+            <h2 id="page1-title">استمارة تقديم طالب جديد</h2>
+            <p class="page-subtitle">يرجى ملء جميع البيانات المطلوبة بدقة باللغتين العربية والإنجليزية حيثما يطلب ذلك.</p>
+          </div>
+          <div class="pull-date-box">
+            <label for="applicationDate">تاريخ سحب الطلب:</label>
+            <input type="date" id="applicationDate" name="applicationDate" />
+          </div>
+        </div>
+
+        <!-- Section 1: بيانات الطالب -->
+        <fieldset class="card-section">
+          <legend>بيانات الطالب</legend>
+          <div class="form-grid">
+            <div class="field col-6">
+              <label for="studentNameAr">اسم الطالب (بالعربية) <span class="req">*</span></label>
+              <input type="text" id="studentNameAr" name="studentNameAr" placeholder="الاسم رباعي باللغة العربية" required />
+            </div>
+            <div class="field col-6">
+              <label for="studentNameEn">Student Name (English) <span class="req">*</span></label>
+              <input type="text" id="studentNameEn" name="studentNameEn" dir="ltr" placeholder="Full Name in English" required />
+            </div>
+
+            <div class="field col-4">
+              <label for="birthDate">تاريخ الميلاد <span class="req">*</span></label>
+              <input type="date" id="birthDate" name="birthDate" required />
+            </div>
+            <div class="field col-4">
+              <label for="birthPlace">محل الميلاد (المدينة / المحافظة) <span class="req">*</span></label>
+              <input type="text" id="birthPlace" name="birthPlace" placeholder="مثال: الشروق / القاهرة" required />
+            </div>
+            <div class="field col-4">
+              <label for="nationality">الجنسية <span class="req">*</span></label>
+              <input type="text" id="nationality" name="nationality" placeholder="مثال: مصري" required />
+            </div>
+
+            <div class="field col-5">
+              <label for="studentNationalId">الرقم القومي للطالب <span class="req">*</span></label>
+              <input type="text" id="studentNationalId" name="studentNationalId" inputmode="numeric" maxlength="14" placeholder="١٤ رقم" required />
+            </div>
+            <div class="field col-3">
+              <span class="field-label">النوع <span class="req">*</span></span>
+              <div class="radio-group">
+                <label class="radio-pill">
+                  <input type="radio" name="gender" value="ذكر" required />
+                  <span>ذكر</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="gender" value="أنثى" required />
+                  <span>أنثى</span>
+                </label>
+              </div>
+            </div>
+            <div class="field col-4">
+              <label for="religion">الديانة <span class="req">*</span></label>
+              <input type="text" id="religion" name="religion" placeholder="مسلم / مسيحي" required />
+            </div>
+
+            <div class="field col-12">
+              <span class="field-label">السن أول أكتوبر</span>
+              <div class="age-group">
+                <div class="age-box">
+                  <input type="number" id="ageDay" name="ageDay" min="0" max="31" placeholder="0" />
+                  <span>يوم</span>
+                </div>
+                <div class="age-box">
+                  <input type="number" id="ageMonth" name="ageMonth" min="0" max="11" placeholder="0" />
+                  <span>شهر</span>
+                </div>
+                <div class="age-box">
+                  <input type="number" id="ageYear" name="ageYear" min="1" max="20" placeholder="0" />
+                  <span>سنة</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field col-12">
+              <label for="residenceAddress">العنوان محل الإقامة <span class="req">*</span></label>
+              <input type="text" id="residenceAddress" name="residenceAddress" placeholder="العنوان الحالي بالتفصيل" required />
+            </div>
+
+            <div class="field col-6">
+              <label for="targetStage">المرحلة المتقدم إليها <span class="req">*</span></label>
+              <input type="text" id="targetStage" name="targetStage" placeholder="مثال: KG1 / الصف الأول الابتدائي" required />
+            </div>
+            <div class="field col-6">
+              <label for="previousSchool">المدرسة المحول منها</label>
+              <input type="text" id="previousSchool" name="previousSchool" placeholder="إن وجدت" />
+            </div>
+
+            <div class="field col-6">
+              <label for="eduDepartment">الإدارة التابعة لها</label>
+              <input type="text" id="eduDepartment" name="eduDepartment" placeholder="اسم الإدارة التعليمية" />
+            </div>
+            <div class="field col-6">
+              <label for="governorate">محافظة</label>
+              <input type="text" id="governorate" name="governorate" placeholder="اسم المحافظة" />
+            </div>
+
+            <div class="field col-6">
+              <label for="secondLanguage" class="label-accent">اللغة الأجنبية الثانية</label>
+              <input type="text" id="secondLanguage" name="secondLanguage" placeholder="مثال: فرنسي / ألماني" />
+            </div>
+            <div class="field col-6">
+              <label for="talents" class="label-accent">هل للطالب أي مهارات أو موهبة؟</label>
+              <input type="text" id="talents" name="talents" placeholder="اذكر المهارات أو المواهب إن وجدت" />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Section 2: بيانات الأب -->
+        <fieldset class="card-section">
+          <legend>بيانات الأب</legend>
+          <div class="form-grid">
+            <div class="field col-6">
+              <label for="fatherName">اسم الأب <span class="req">*</span></label>
+              <input type="text" id="fatherName" name="fatherName" placeholder="الاسم رباعي" required />
+            </div>
+            <div class="field col-6">
+              <label for="fatherNationalId">رقم قومي الأب <span class="req">*</span></label>
+              <input type="text" id="fatherNationalId" name="fatherNationalId" inputmode="numeric" maxlength="14" placeholder="١٤ رقم" required />
+            </div>
+
+            <div class="field col-4">
+              <label for="fatherQualification">مؤهل الأب</label>
+              <input type="text" id="fatherQualification" name="fatherQualification" placeholder="المؤهل الدراسي" />
+            </div>
+            <div class="field col-4">
+              <label for="fatherJob">وظيفة الأب</label>
+              <input type="text" id="fatherJob" name="fatherJob" placeholder="الوظيفة الحالية" />
+            </div>
+            <div class="field col-4">
+              <label for="fatherPhone">تليفون الأب <span class="req">*</span></label>
+              <input type="tel" id="fatherPhone" name="fatherPhone" dir="ltr" placeholder="01xxxxxxxxx" required />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Section 3: بيانات الأم -->
+        <fieldset class="card-section">
+          <legend>بيانات الأم</legend>
+          <div class="form-grid">
+            <div class="field col-6">
+              <label for="motherName">اسم الأم <span class="req">*</span></label>
+              <input type="text" id="motherName" name="motherName" placeholder="الاسم رباعي" required />
+            </div>
+            <div class="field col-6">
+              <label for="motherNationalId">رقم قومي الأم <span class="req">*</span></label>
+              <input type="text" id="motherNationalId" name="motherNationalId" inputmode="numeric" maxlength="14" placeholder="١٤ رقم" required />
+            </div>
+
+            <div class="field col-4">
+              <label for="motherQualification">مؤهل الأم</label>
+              <input type="text" id="motherQualification" name="motherQualification" placeholder="المؤهل الدراسي" />
+            </div>
+            <div class="field col-4">
+              <label for="motherJob">وظيفة الأم</label>
+              <input type="text" id="motherJob" name="motherJob" placeholder="الوظيفة الحالية" />
+            </div>
+            <div class="field col-4">
+              <label for="motherPhone">تليفون الأم <span class="req">*</span></label>
+              <input type="tel" id="motherPhone" name="motherPhone" dir="ltr" placeholder="01xxxxxxxxx" required />
+            </div>
+
+            <div class="field col-12">
+              <label for="detailedAddress">العنوان تفصيلاً</label>
+              <input type="text" id="detailedAddress" name="detailedAddress" placeholder="المحافظة / الحي / الشارع / رقم العقار والشقة" />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Section 4: بيانات عامة -->
+        <fieldset class="card-section">
+          <legend>بيانات عامة</legend>
+          <div class="form-grid">
+            <div class="field col-6">
+              <label for="hasSiblings">هل للطالب إخوة بالمدرسة؟</label>
+              <input type="text" id="hasSiblings" name="hasSiblings" placeholder="نعم (اذكر الاسم والصف) / لا" />
+            </div>
+            <div class="field col-6">
+              <label for="howFoundSchool">كيف تم التعرف على المدرسة؟</label>
+              <input type="text" id="howFoundSchool" name="howFoundSchool" placeholder="أصدقاء / مواقع التواصل / ..." />
+            </div>
+            <div class="field col-6">
+              <label for="schoolImpression">ما انطباعك عن المدرسة قبل التقديم؟</label>
+              <input type="text" id="schoolImpression" name="schoolImpression" placeholder="انطباعك عن المدرسة" />
+            </div>
+            <div class="field col-6">
+              <label for="wantBus">هل ترغب في الاشتراك بباص المدرسة؟</label>
+              <select id="wantBus" name="wantBus">
+                <option value="">اختر...</option>
+                <option value="نعم">نعم</option>
+                <option value="لا">لا</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Section 5: بيانات تملأ بواسطة قسم شئون الطلاب (Read-only) -->
+        <fieldset class="card-section readonly-section">
+          <legend>
+            بيانات تملأ بواسطة قسم شئون الطلاب
+            <span class="lock-badge">🔒 خاص بالإدارة فقط</span>
+          </legend>
+          <div class="form-grid">
+            <div class="field col-12">
+              <label for="examDate">تاريخ الامتحان الخاص بالطالب</label>
+              <input type="text" id="examDate" disabled readonly placeholder="يُملأ بمعرفة قسم شئون الطلاب" />
+            </div>
+            <div class="field col-12">
+              <label for="reExamDate">تاريخ الإعادة</label>
+              <input type="text" id="reExamDate" disabled readonly placeholder="يُملأ بمعرفة قسم شئون الطلاب" />
+            </div>
+            <div class="field col-12">
+              <label for="interviewDate">ميعاد المقابلة</label>
+              <input type="text" id="interviewDate" disabled readonly placeholder="يُملأ بمعرفة قسم شئون الطلاب" />
+            </div>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ================= PAGE 2: INSTRUCTIONS (READ-ONLY TEXT + SIGNATURE UPLOAD) ================= -->
+      <section class="form-page" data-page="1" aria-labelledby="page2-title">
+        <div class="page-banner">
+          <div>
+            <h2 id="page2-title">تعليمات هامة</h2>
+            <p class="page-subtitle">بيانات ثابتة للاطلاع والموافقة فقط — غير قابلة للتعديل.</p>
+          </div>
+          <span class="lock-badge">🔒 نص رسمي غير قابل للتعديل</span>
+        </div>
+
+        <div class="card-section readonly-document" aria-readonly="true">
+          <ul class="instructions-list">
+            <li><span class="check-icon">✔</span><span>رسوم الامتحان <strong>١٠٠٠ جنيه</strong> .</span></li>
+            <li><span class="check-icon">✔</span><span>رسوم إعادة الامتحان <strong>٥٠٠ جنيه</strong> .</span></li>
+            <li><span class="check-icon">✔</span><span>لا يسمح بإعادة الاختبار بعد المرة الثانية ولا يتم استرداد المبلغ في حالة رفض الطالب من قبل المدرسة أو من قبل ولي الأمر .</span></li>
+            <li><span class="check-icon">✔</span><span>فتح الملف ( <strong>٤٠٠٠ جنيه</strong> ) فقط ألف جنيه ( لمن تم قبوله بعد الاختبار وجميع المقابلات ) .</span></li>
+            <li><span class="check-icon">✔</span><span>سداد مقدم الحجز ( <strong>١٥.٠٠٠</strong> ) بعد القبول بأسبوعين على الأكثر وبعد مرور الأسبوعين يلغى الطلب دون التواصل مرة أخرى .</span></li>
+            <li><span class="check-icon">✔</span><span>سداد كامل المصروفات الدراسية قبل بداية يوليو لمرحلة <strong>KG1</strong> .</span></li>
+            <li><span class="check-icon">✔</span><span>سداد كامل القسط الأول قبل بداية يوليو ( <strong>٦٥ %</strong> ) من المصروفات للمراحل من <strong>KG2</strong> لـ <strong>٣ ث</strong> .</span></li>
+            <li><span class="check-icon">✔</span><span>سداد القسط الثاني قبل بداية نوفمبر ( <strong>٣٥ %</strong> ) من المصروفات للمراحل من <strong>KG2</strong> لـ <strong>٣ ث</strong> .</span></li>
+            <li><span class="check-icon">✔</span><span>يتم خصم <strong>١٠%</strong> من كامل المصاريف عند طلب الاسترداد .</span></li>
+          </ul>
+
+          <div class="important-notice">
+            <h3>ملحوظة هامة</h3>
+            <p>يرجى العلم بأن المرحلة قيد الانتظار وسوف يتم استكمال الإجراءات في حالة إتاحة مكان .</p>
+          </div>
+
+          <!-- Parent Signature Image Upload (Page 2) -->
+          <div class="signature-upload-area">
+            <div class="signature-header">
+              <h4>إمضاء ولي الأمر (إرفاق صورة التوقيع) <span class="req">*</span></h4>
+              <span class="sig-hint">صيغة الصورة: PNG أو JPG</span>
+            </div>
+            <div class="upload-dropzone" data-sig-target="sigInstructions">
+              <input type="file" id="sigInstructionsInput" accept="image/*" class="sig-file-input" />
+              <div class="upload-placeholder" id="sigInstructionsPlaceholder">
+                <span class="upload-icon">✍️</span>
+                <p>اضغط لاختيار صورة التوقيع أو اسحب الصورة وأفلتها هنا</p>
+              </div>
+              <div class="upload-preview hidden" id="sigInstructionsPreview">
+                <img src="" alt="صورة توقيع ولي الأمر" id="sigInstructionsImg" />
+                <div class="preview-actions no-print">
+                  <button type="button" class="btn btn-sm btn-outline-navy change-sig-btn" data-sig="sigInstructions">تغيير الصورة</button>
+                  <button type="button" class="btn btn-sm btn-danger-soft remove-sig-btn" data-sig="sigInstructions">حذف</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 3: PARENT DECLARATION (ONLY DATA BOXES EDITABLE + SIGNATURE UPLOAD) ================= -->
+      <section class="form-page" data-page="2" aria-labelledby="page3-title">
+        <div class="declaration-header-card">
+          <img src="assets/logo.png" alt="شعار مدرسة صن رايز ستار" class="decl-logo" />
+          <div class="decl-school-title">
+            <span>إدارة الشروق التعليمية</span>
+            <strong>مدرسة صن رايز ستار</strong>
+          </div>
+        </div>
+
+        <div class="page-banner">
+          <div>
+            <h2 id="page3-title">إقرار ولي الأمر</h2>
+            <p class="page-subtitle">متاح فقط كتابة البيانات داخل المربعات المخصصة وإرفاق صورة التوقيع.</p>
+          </div>
+        </div>
+
+        <div class="card-section declaration-card">
+          <div class="declaration-body">
+            <div class="decl-row">
+              <span class="decl-fixed">أقر أنا :</span>
+              <input type="text" id="declGuardianName" name="declGuardianName" class="decl-input decl-input-lg" placeholder="اكتب اسم ولي الأمر رباعي" required />
+            </div>
+
+            <div class="decl-row">
+              <span class="decl-fixed">وأحمل بطاقة رقم قومي :</span>
+              <input type="text" id="declNationalId" name="declNationalId" class="decl-input decl-input-md" inputmode="numeric" maxlength="14" placeholder="١٤ رقم" required />
+              <span class="decl-fixed">ولي أمر الطالب / ة :</span>
+              <input type="text" id="declStudentName" name="declStudentName" class="decl-input decl-input-md" placeholder="اسم الطالب / ة" required />
+            </div>
+
+            <div class="decl-row">
+              <span class="decl-fixed">والمقيد بالصف :</span>
+              <input type="text" id="declGrade" name="declGrade" class="decl-input decl-input-sm" placeholder="الصف" required />
+              <span class="decl-fixed">للمرحلة :</span>
+              <input type="text" id="declStage" name="declStage" class="decl-input decl-input-sm" placeholder="المرحلة" required />
+              <span class="decl-fixed">للعام الدراسي : <strong>٢٠٢٧</strong></span>
+            </div>
+
+            <p class="decl-paragraph">
+              على أن أستجيب لإدارة المدرسة إذا لزم الأمر عن احتياج الطالب / ة في أي وقت من السنة الدراسية أو السنوات التي تليها إلى شادو تيتشر مرافق للطالب / ة لأي سبب يصدر عنه أكثر من مرة ويكون من المسببات التي تؤدي إلى تعطيل الحصص الدراسية سواء تشويش أو سلوك عنف أو عدوان تجاه باقي طلاب الفصل أو تجاه المدرسين بالفصل .
+            </p>
+
+            <p class="decl-confirm-text">وهذا إقرار مني بذلك</p>
+          </div>
+
+          <div class="decl-footer-grid">
+            <div class="signature-upload-area">
+              <div class="signature-header">
+                <h4>إمضاء ولي الأمر (إرفاق صورة التوقيع) <span class="req">*</span></h4>
+                <button type="button" id="copySigBtn" class="btn btn-sm btn-outline-navy no-print hidden">
+                  نسخ التوقيع من صفحة التعليمات
+                </button>
+              </div>
+              <div class="upload-dropzone" data-sig-target="sigDeclaration">
+                <input type="file" id="sigDeclarationInput" accept="image/*" class="sig-file-input" />
+                <div class="upload-placeholder" id="sigDeclarationPlaceholder">
+                  <span class="upload-icon">✍️</span>
+                  <p>اضغط لاختيار صورة التوقيع أو اسحب الصورة وأفلتها هنا</p>
+                </div>
+                <div class="upload-preview hidden" id="sigDeclarationPreview">
+                  <img src="" alt="صورة توقيع ولي الأمر" id="sigDeclarationImg" />
+                  <div class="preview-actions no-print">
+                    <button type="button" class="btn btn-sm btn-outline-navy change-sig-btn" data-sig="sigDeclaration">تغيير الصورة</button>
+                    <button type="button" class="btn btn-sm btn-danger-soft remove-sig-btn" data-sig="sigDeclaration">حذف</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-stamp-box">
+              <h4>إدارة المدرسة</h4>
+              <div class="stamp-placeholder">
+                <span>يُعتمد من إدارة المدرسة</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 4: ADMIN DECISION / REPORT OF STUDENT (COMPLETELY NON-EDITABLE) ================= -->
+      <section class="form-page" data-page="3" aria-labelledby="page4-title">
+        <div class="page-banner">
+          <div>
+            <h2 id="page4-title">قرار الإدارة <span class="en-sub">(Report Of Student)</span></h2>
+            <p class="page-subtitle">هذه الصفحة مخصصة لقرار إدارة المدرسة فقط ولا يمكن الكتابة أو التعديل فيها.</p>
+          </div>
+          <span class="lock-badge">🔒 للقراءة فقط — ممنوع الكتابة</span>
+        </div>
+
+        <div class="card-section report-readonly-card" aria-readonly="true">
+          <div class="declaration-header-card report-inner-header">
+            <img src="assets/logo.png" alt="شعار مدرسة صن رايز ستار" class="decl-logo" />
+            <div class="decl-school-title">
+              <span>إدارة الشروق التعليمية</span>
+              <strong>مدرسة صن رايز ستار</strong>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="report-table" aria-label="جدول تقييم الطالب للإدارة فقط">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="col-name">الاسم</th>
+                  <th colspan="2">اللغة العربية</th>
+                  <th colspan="2">اللغة الإنجليزية</th>
+                  <th colspan="2">رياضيات</th>
+                </tr>
+                <tr>
+                  <th></th>
+                  <th>إعادة</th>
+                  <th></th>
+                  <th>إعادة</th>
+                  <th></th>
+                  <th>إعادة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                </tr>
+                <tr>
+                  <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="report-title-wrap">
+            <h3 dir="ltr">Report Of Student</h3>
+          </div>
+
+          <div class="dotted-lines-container" aria-label="أسطر تقرير الإدارة غير القابلة للتعديل">
+            <div class="dotted-line"></div>
+            <div class="dotted-line"></div>
+            <div class="dotted-line"></div>
+            <div class="dotted-line"></div>
+            <div class="dotted-line"></div>
+            <div class="dotted-line"></div>
+            <div class="dotted-line"></div>
+            <div class="dotted-line"></div>
+            <div class="dotted-line"></div>
+            <div class="dotted-line"></div>
+            <div class="dotted-line"></div>
+          </div>
+
+          <div class="deputy-signature-row" dir="ltr">
+            <div class="deputy-signature-box">
+              <span>Deputy's Signature</span>
+              <div class="deputy-line"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Wizard Navigation -->
+      <div class="wizard-nav no-print">
+        <button type="button" id="btnPrev" class="btn btn-secondary" disabled>→ السابق</button>
+        <div class="wizard-status" id="wizardStatus">صفحة ١ من ٤</div>
+        <button type="button" id="btnNext" class="btn btn-primary">التالي ←</button>
+        <button type="submit" id="btnSubmit" class="btn btn-success hidden">✔ إرسال وتأكيد الاستمارة</button>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- ================= ADMIN PORTAL (DASHBOARD + SIDEBAR) ================= -->
+  <section id="adminPortal" class="admin-portal hidden no-print" aria-label="لوحة تحكم الإدارة">
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar">
+        <div class="sidebar-brand">
+          <img src="assets/logo.png" alt="شعار المدرسة" class="sidebar-logo" />
+          <div>
+            <strong>لوحة الإدارة</strong>
+            <span>مدرسة صن رايز ستار</span>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <button type="button" class="sidebar-link active" data-admin-tab="dashboard">
+            <span>📊</span> لوحة التحكم
+          </button>
+          <button type="button" class="sidebar-link" data-admin-tab="applications">
+            <span>📋</span> استمارات التسجيل
+            <span class="sidebar-badge" id="sidebarCountBadge">٠</span>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <button type="button" id="btnBackToForm" class="btn btn-outline-light btn-full">
+            📝 العودة للاستمارة
+          </button>
+          <button type="button" id="btnAdminLogout" class="btn btn-danger-soft btn-full">
+            🚪 تسجيل الخروج
+          </button>
+        </div>
+      </aside>
+
+      <!-- Admin Content Area -->
+      <div class="admin-main">
+        <!-- Tab 1: Dashboard -->
+        <div id="adminTabDashboard" class="admin-tab active">
+          <div class="admin-header-row">
+            <div>
+              <h2>لوحة التحكم والإحصائيات</h2>
+              <p>متابعة أعداد المتقدمين وإدارة الربط مع جوجل شيت</p>
+            </div>
+            <button type="button" id="btnSyncSheets" class="btn btn-primary">
+              🔄 تحديث البيانات من الشيت
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card stat-total">
+              <div class="stat-icon">👥</div>
+              <div class="stat-info">
+                <span class="stat-label">إجمالي المسجلين</span>
+                <strong class="stat-value" id="statTotal">0</strong>
+              </div>
+            </div>
+            <div class="stat-card stat-boys">
+              <div class="stat-icon">👦</div>
+              <div class="stat-info">
+                <span class="stat-label">عدد الأولاد (ذكر)</span>
+                <strong class="stat-value" id="statBoys">0</strong>
+              </div>
+            </div>
+            <div class="stat-card stat-girls">
+              <div class="stat-icon">👧</div>
+              <div class="stat-info">
+                <span class="stat-label">عدد البنات (أنثى)</span>
+                <strong class="stat-value" id="statGirls">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Applications List -->
+        <div id="adminTabApplications" class="admin-tab">
+          <div class="admin-header-row">
+            <div>
+              <h2>استمارات التسجيل</h2>
+              <p>عرض، تعديل، حذف، أو طباعة أي استمارة مسجلة بصيغة PDF الرسمية</p>
+            </div>
+            <button type="button" id="btnRefreshApps" class="btn btn-primary">
+              🔄 تحديث القائمة
+            </button>
+          </div>
+
+          <div class="table-toolbar">
+            <input type="search" id="adminSearchInput" placeholder="ابحث باسم الطالب أو الرقم القومي أو رقم الطلب..." />
+            <select id="adminGenderFilter">
+              <option value="">كل الأنواع (ذكر / أنثى)</option>
+              <option value="ذكر">ذكر فقط</option>
+              <option value="أنثى">أنثى فقط</option>
+            </select>
+          </div>
+
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="apps-table">
+                <thead>
+                  <tr>
+                    <th>رقم الطلب</th>
+                    <th>اسم الطالب</th>
+                    <th>النوع</th>
+                    <th>المرحلة</th>
+                    <th>تليفون الأب</th>
+                    <th>تاريخ التسجيل</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="appsTableBody">
+                  <tr>
+                    <td colspan="7" class="empty-cell">لا توجد استمارات مسجلة حتى الآن.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <div class="modal-card admin-login-card">
+      <div class="modal-icon">🔐</div>
+      <h3 id="adminLoginTitle">دخول لوحة تحكم الإدارة</h3>
+      <p>أدخل اسم المستخدم وكلمة المرور المسجلين في شيت المستخدمين</p>
+      <form id="adminLoginForm">
+        <input type="text" id="adminUsernameInput" class="admin-pass-input" placeholder="اسم المستخدم" autocomplete="username" required />
+        <input type="password" id="adminPasswordInput" class="admin-pass-input" placeholder="كلمة المرور" autocomplete="current-password" required />
+        <div class="modal-actions">
+          <button type="submit" id="btnSubmitAdminLogin" class="btn btn-primary">دخول</button>
+          <button type="button" id="btnCloseAdminLogin" class="btn btn-secondary">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Submission Success Modal -->
+  <div id="successModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-icon">✅</div>
+      <h3 id="modalTitle">تم تسجيل استمارة التقديم بنجاح</h3>
+      <p id="modalSummary"></p>
+      <div class="modal-actions">
+        <button type="button" id="modalPrintBtn" class="btn btn-primary">🖨️ طباعة / حفظ PDF</button>
+        <button type="button" id="modalCloseBtn" class="btn btn-secondary">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden no-print" role="alert"></div>
+
+  <!-- ================= OFFICIAL PRINT SHEET (4 A4 PAGES) ================= -->
+  <div id="printSheet" class="print-sheet">
+    <!-- PRINT PAGE 1: APPLICATION FORM -->
+    <section class="print-page p-page-1">
+      <div class="p-header p-header-page1">
+        <div class="p-header-top">
+          <div class="p-header-brand">
+            <img src="assets/logo.png" alt="شعار مدرسة صن رايز ستار" class="p-logo" />
+            <div class="p-school-info p-school-bordered">
+              <span class="p-dir">إدارة الشروق التعليمية</span>
+              <strong class="p-school">مدرسة صن رايز ستار</strong>
+              <span class="p-track">( لغات - عربي )</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-header-center">
+          <h1 class="p-main-title">تقديمات العام الدراسي ٢٠٢٧ / ٢٠٢٨</h1>
+          <div class="p-pull-date">
+            <span>تاريخ سحب الطلب :</span>
+            <span class="p-val-inline" data-print="applicationDate"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Box 1: بيانات الطالب -->
+      <div class="p-box">
+        <div class="p-box-title">بيانات الطالب</div>
+        <div class="p-row">
+          <span class="p-lbl">اسم الطالب :</span>
+          <span class="p-val p-grow" data-print="studentNameAr"></span>
+          <span class="p-sep">-</span>
+          <span class="p-val p-grow" dir="ltr" data-print="studentNameEn"></span>
+          <span class="p-lbl" dir="ltr">: Student Name</span>
+        </div>
+        <div class="p-row">
+          <span class="p-lbl">تاريخ الميلاد :</span>
+          <span class="p-val p-w-sm" data-print="birthDate"></span>
+          <span class="p-lbl">محل الميلاد :</span>
+          <span class="p-val p-grow" data-print="birthPlace"></span>
+          <span class="p-lbl">الجنسية :</span>
+          <span class="p-val p-w-sm" data-print="nationality"></span>
+        </div>
+        <div class="p-row">
+          <span class="p-lbl">الرقم القومي للطالب :</span>
+          <span class="p-val p-grow" dir="ltr" data-print="studentNationalId"></span>
+          <span class="p-lbl">النوع :</span>
+          <span class="p-check-group">
+            <span class="p-check-box" data-print-gender="ذكر"></span> ذكر
+            <span class="p-check-box p-female" data-print-gender="أنثى"></span> <span class="p-red">أنثى</span>
+          </span>
+          <span class="p-lbl">الديانة :</span>
+          <span class="p-val p-w-xs" data-print="religion"></span>
+        </div>
+        <div class="p-row">
+          <span class="p-lbl">السن أول أكتوبر :</span>
+          <span class="p-val p-w-xxs" data-print="ageDay"></span>
+          <span class="p-lbl">يوم</span>
+          <span class="p-val p-w-xxs" data-print="ageMonth"></span>
+          <span class="p-lbl">شهر</span>
+          <span class="p-val p-w-xxs" data-print="ageYear"></span>
+          <span class="p-lbl">سنة</span>
+        </div>
+        <div class="p-row">
+          <span class="p-lbl">العنوان محل الإقامة :</span>
+          <span class="p-val p-grow" data-print="residenceAddress"></span>
+        </div>
+        <div class="p-row">
+          <span class="p-lbl">المرحلة المتقدم إليها :</span>
+          <span class="p-val p-grow" data-print="targetStage"></span>
+          <span class="p-lbl">المدرسة المحول منها :</span>
+          <span class="p-val p-grow" data-print="previousSchool"></span>
+        </div>
+        <div class="p-row">
+          <span class="p-lbl">الإدارة التابعة لها :</span>
+          <span class="p-val p-grow" data-print="eduDepartment"></span>
+          <span class="p-lbl">محافظة :</span>
+          <span class="p-val p-grow" data-print="governorate"></span>
+        </div>
+        <div class="p-row">
+          <span class="p-lbl p-red">اللغة الأجنبية الثانية :</span>
+          <span class="p-val p-grow" data-print="secondLanguage"></span>
+          <span class="p-lbl p-red">هل للطالب أي مهارات أو موهبة :</span>
+          <span class="p-val p-grow" data-print="talents"></span>
+        </div>
+      </div>
+
+      <!-- Box 2: بيانات الأب -->
+      <div class="p-box">
+        <div class="p-box-title">بيانات الأب</div>
+        <div class="p-row">
+          <span class="p-lbl">اسم الأب :</span>
+          <span class="p-val p-grow" data-print="fatherName"></span>
+          <span class="p-lbl">رقم قومي الأب :</span>
+          <span class="p-val p-grow" dir="ltr" data-print="fatherNationalId"></span>
+        </div>
+        <div class="p-row">
+          <span class="p-lbl">مؤهل الأب :</span>
+          <span class="p-val p-grow" data-print="fatherQualification"></span>
+          <span class="p-lbl">وظيفة الأب :</span>
+          <span class="p-val p-grow" data-print="fatherJob"></span>
+          <span class="p-lbl">تليفون الأب :</span>
+          <span class="p-val p-w-sm" dir="ltr" data-print="fatherPhone"></span>
+        </div>
+      </div>
+
+      <!-- Box 3: بيانات الأم -->
+      <div class="p-box">
+        <div class="p-box-title">بيانات الأم</div>
+        <div class="p-row">
+          <span class="p-lbl">اسم الأم :</span>
+          <span class="p-val p-grow" data-print="motherName"></span>
+          <span class="p-lbl">رقم قومي الأم :</span>
+          <span class="p-val p-grow" dir="ltr" data-print="motherNationalId"></span>
+        </div>
+        <div class="p-row">
+          <span class="p-lbl">مؤهل الأم :</span>
+          <span class="p-val p-grow" data-print="motherQualification"></span>
+          <span class="p-lbl">وظيفة الأم :</span>
+          <span class="p-val p-grow" data-print="motherJob"></span>
+          <span class="p-lbl">تليفون الأم :</span>
+          <span class="p-val p-w-sm" dir="ltr" data-print="motherPhone"></span>
+        </div>
+        <div class="p-row">
+          <span class="p-lbl">العنوان تفصيلاً :</span>
+          <span class="p-val p-grow" data-print="detailedAddress"></span>
+        </div>
+      </div>
+
+      <!-- Box 4: بيانات عامة -->
+      <div class="p-box">
+        <div class="p-box-title">بيانات عامة</div>
+        <div class="p-row">
+          <span class="p-lbl">هل للطالب إخوة بالمدرسة ؟</span>
+          <span class="p-val p-grow" data-print="hasSiblings"></span>
+          <span class="p-lbl">كيف تم التعرف على المدرسة ؟</span>
+          <span class="p-val p-grow" data-print="howFoundSchool"></span>
+        </div>
+        <div class="p-row">
+          <span class="p-lbl">ما انطباعك عن المدرسة قبل التقديم :</span>
+          <span class="p-val p-grow" data-print="schoolImpression"></span>
+          <span class="p-lbl">هل ترغب في الاشتراك بباص المدرسة</span>
+          <span class="p-val p-w-xs" data-print="wantBus"></span>
+        </div>
+      </div>
+
+      <!-- Box 5: بيانات تملأ بواسطة قسم شئون الطلاب -->
+      <div class="p-box">
+        <div class="p-box-title">بيانات تملأ بواسطة قسم شئون الطلاب</div>
+        <div class="p-row">
+          <span class="p-lbl">تاريخ الامتحان الخاص بالطالب :</span>
+          <span class="p-val p-grow" data-print="examDate"></span>
+        </div>
+        <div class="p-row">
+          <span class="p-lbl">تاريخ الإعادة :</span>
+          <span class="p-val p-grow" data-print="reExamDate"></span>
+        </div>
+        <div class="p-row">
+          <span class="p-lbl">ميعاد المقابلة :</span>
+          <span class="p-val p-grow" data-print="interviewDate"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINT PAGE 2: INSTRUCTIONS -->
+    <section class="print-page">
+      <div class="p-header p-header-centered">
+        <img src="assets/logo.png" alt="شعار مدرسة صن رايز ستار" class="p-logo" />
+        <div class="p-school-info p-school-bordered">
+          <span class="p-dir">إدارة الشروق التعليمية</span>
+          <strong class="p-school">مدرسة صن رايز ستار</strong>
+        </div>
+      </div>
+
+      <div class="p-box p-box-instructions">
+        <div class="p-box-title">تعليمات هامة</div>
+        <ul class="p-inst-list">
+          <li><span class="p-tick">✔</span><span>رسوم الامتحان ١٠٠٠ جنيه .</span></li>
+          <li><span class="p-tick">✔</span><span>رسوم إعادة الامتحان ٥٠٠ جنيه .</span></li>
+          <li><span class="p-tick">✔</span><span>لا يسمح بإعادة الاختبار بعد المرة الثانية ولا يتم استرداد المبلغ في حالة رفض الطالب من قبل المدرسة أو من قبل ولي الأمر .</span></li>
+          <li><span class="p-tick">✔</span><span>فتح الملف ( ٤٠٠٠ جنيه ) فقط ألف جنيه ( لمن تم قبوله بعد الاختبار وجميع المقابلات ) .</span></li>
+          <li><span class="p-tick">✔</span><span>سداد مقدم الحجز ( ١٥.٠٠٠ ) بعد القبول بأسبوعين على الأكثر وبعد مرور الأسبوعين يلغى الطلب دون التواصل مرة أخرى .</span></li>
+          <li><span class="p-tick">✔</span><span>سداد كامل المصروفات الدراسية قبل بداية يوليو لمرحلة KG1 .</span></li>
+          <li><span class="p-tick">✔</span><span>سداد كامل القسط الأول قبل بداية يوليو ( ٦٥ % ) من المصروفات للمراحل من KG2 لـ ٣ ث .</span></li>
+          <li><span class="p-tick">✔</span><span>سداد القسط الثاني قبل بداية نوفمبر ( ٣٥ % ) من المصروفات للمراحل من KG2 لـ ٣ ث .</span></li>
+          <li><span class="p-tick">✔</span><span>يتم خصم ١٠% من كامل المصاريف عند طلب الاسترداد .</span></li>
+        </ul>
+      </div>
+
+      <div class="p-notice">
+        <div class="p-notice-title">ملحوظة هامة</div>
+        <p>يرجى العلم بأن المرحلة قيد الانتظار وسوف يتم استكمال الإجراءات في حالة إتاحة مكان .</p>
+      </div>
+
+      <div class="p-sig-footer p-sig-left">
+        <div class="p-sig-block">
+          <div class="p-sig-label">إمضاء ولي الأمر</div>
+          <div class="p-sig-img-wrap">
+            <img id="printSigInstructions" src="" alt="توقيع ولي الأمر" class="p-sig-img hidden" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINT PAGE 3: PARENT DECLARATION -->
+    <section class="print-page">
+      <div class="p-header p-header-centered">
+        <img src="assets/logo.png" alt="شعار مدرسة صن رايز ستار" class="p-logo" />
+        <div class="p-school-info p-school-bordered">
+          <span class="p-dir">إدارة الشروق التعليمية</span>
+          <strong class="p-school">مدرسة صن رايز ستار</strong>
+        </div>
+      </div>
+
+      <div class="p-box p-box-decl">
+        <div class="p-box-title p-title-red">إقرار ولي الأمر</div>
+        <div class="p-decl-content">
+          <div class="p-row">
+            <span class="p-lbl">أقر أنا :</span>
+            <span class="p-val p-grow" data-print="declGuardianName"></span>
+          </div>
+          <div class="p-row">
+            <span class="p-lbl">وأحمل بطاقة رقم قومي :</span>
+            <span class="p-val p-grow" dir="ltr" data-print="declNationalId"></span>
+            <span class="p-lbl">ولي أمر الطالب / ة :</span>
+            <span class="p-val p-grow" data-print="declStudentName"></span>
+          </div>
+          <div class="p-row">
+            <span class="p-lbl">والمقيد بالصف :</span>
+            <span class="p-val p-grow" data-print="declGrade"></span>
+            <span class="p-lbl">للمرحلة :</span>
+            <span class="p-val p-grow" data-print="declStage"></span>
+            <span class="p-lbl">للعام الدراسي : ٢٠٢٧</span>
+          </div>
+          <p class="p-decl-text">
+            على أن أستجيب لإدارة المدرسة إذا لزم الأمر عن احتياج الطالب / ة في أي وقت من السنة الدراسية أو السنوات التي تليها إلى شادو تيتشر مرافق للطالب / ة لأي سبب يصدر عنه أكثر من مرة ويكون من المسببات التي تؤدي إلى تعطيل الحصص الدراسية سواء تشويش أو سلوك عنف أو عدوان تجاه باقي طلاب الفصل أو تجاه المدرسين بالفصل .
+          </p>
+          <p class="p-decl-confirm">وهذا إقرار مني بذلك</p>
+        </div>
+      </div>
+
+      <div class="p-decl-bottom">
+        <div class="p-sig-block">
+          <div class="p-sig-label p-red">إمضاء ولي الأمر</div>
+          <div class="p-sig-img-wrap">
+            <img id="printSigDeclaration" src="" alt="توقيع ولي الأمر" class="p-sig-img hidden" />
+          </div>
+        </div>
+        <div class="p-sig-block">
+          <div class="p-sig-label p-red">إدارة المدرسة</div>
+          <div class="p-sig-img-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINT PAGE 4: REPORT OF STUDENT -->
+    <section class="print-page p-page-4">
+      <div class="p-header p-header-centered">
+        <img src="assets/logo.png" alt="شعار مدرسة صن رايز ستار" class="p-logo" />
+        <div class="p-school-info p-school-bordered">
+          <span class="p-dir">إدارة الشروق التعليمية</span>
+          <strong class="p-school">مدرسة صن رايز ستار</strong>
+        </div>
+      </div>
+
+      <table class="p-report-table">
+        <thead>
+          <tr>
+            <th rowspan="2" class="p-col-name">الاسم</th>
+            <th colspan="2">اللغة العربية</th>
+            <th colspan="2">اللغة الإنجليزية</th>
+            <th colspan="2">رياضيات</th>
+          </tr>
+          <tr>
+            <th></th>
+            <th>إعادة</th>
+            <th></th>
+            <th>إعادة</th>
+            <th></th>
+            <th>إعادة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="p-report-title" dir="ltr">Report Of Student</h2>
+
+      <div class="p-report-lines">
+        <div class="p-dotted-line"></div>
+        <div class="p-dotted-line"></div>
+        <div class="p-dotted-line"></div>
+        <div class="p-dotted-line"></div>
+        <div class="p-dotted-line"></div>
+        <div class="p-dotted-line"></div>
+        <div class="p-dotted-line"></div>
+        <div class="p-dotted-line"></div>
+        <div class="p-dotted-line"></div>
+        <div class="p-dotted-line"></div>
+        <div class="p-dotted-line"></div>
+      </div>
+
+      <div class="p-deputy-sign" dir="ltr">
+        <span>Deputy's Signature</span>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
